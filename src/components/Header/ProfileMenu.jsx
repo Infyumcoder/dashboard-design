@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { SettingsIcon, HelpIcon, LogoutIcon } from '../Icons'
 import { useDashboard } from '../../store/DashboardContext'
-import { initialsOf } from '../../utils/format'
+import Avatar from '../common/Avatar'
 
 // Avatar button in the header that opens Settings / Help / Logout.
 export default function ProfileMenu({ onNavigate, onLogout }) {
@@ -27,11 +27,7 @@ export default function ProfileMenu({ onNavigate, onLogout }) {
     action()
   }
 
-  const avatar = (cls) => (
-    <div className={`avatar ${cls}`} style={{ background: profile.avatarColor }}>
-      {initialsOf(profile.name)}
-    </div>
-  )
+  const avatar = (cls) => <Avatar name={profile.name} photo={profile.photo} color={profile.avatarColor} className={cls} />
 
   return (
     <div className="dropdown profile-menu" ref={ref}>

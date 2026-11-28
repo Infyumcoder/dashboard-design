@@ -72,6 +72,7 @@ export const initialProfile = {
   location: '',
   bio: '',
   avatarColor: '#f4c7c3',
+  photo: '',
 }
 
 const detectTimezone = () => {

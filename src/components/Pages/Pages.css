@@ -170,6 +170,52 @@
   font-size: 24px;
 }
 
+.avatar-edit {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.avatar-img {
+  object-fit: cover;
+  background: #fff;
+}
+
+.avatar-camera {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: var(--green);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.avatar-camera:hover {
+  background: var(--green-dark);
+}
+
+.photo-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.link-btn.danger {
+  color: #c92a2a;
+}
+
+.profile-hero .field-hint,
+.profile-hero .field-error {
+  margin-top: 6px;
+}
+
 .swatches {
   display: flex;
   gap: 8px;
@@ -619,5 +665,9 @@
 
   .profile-hero > div:last-child {
     align-items: center;
+  }
+
+  .photo-actions {
+    justify-content: center;
   }
 }
