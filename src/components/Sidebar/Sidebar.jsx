@@ -81,18 +81,7 @@ export default function Sidebar({ open, page, onNavigate, onLogout }) {
         </ul>
       </nav>
 
-      <div className="app-promo">
-        <div className="app-promo-icon">
-          <LogoIcon size={18} />
-        </div>
-        <h4>
-          Download our <br /> Mobile App
-        </h4>
-        <p>Get easy in another way</p>
-        <button type="button" onClick={() => notify('The Donezo mobile app is coming soon!')}>
-          Download
-        </button>
-      </div>
+      
     </aside>
   )
 }

@@ -64,12 +64,19 @@ export const initialMessages = [
   { id: 'msg3', text: 'Arc Company: Looking forward to the call', time: 'Yesterday', read: true },
 ]
 
-export const weeklyAnalytics = [
-  { day: 'S', label: 'Sunday', height: 62, value: 38, variant: 'striped' },
-  { day: 'M', label: 'Monday', height: 70, value: 66, variant: 'mid' },
-  { day: 'T', label: 'Tuesday', height: 58, value: 74, variant: 'light' },
-  { day: 'W', label: 'Wednesday', height: 80, value: 92, variant: 'dark' },
-  { day: 'T', label: 'Thursday', height: 80, value: 81, variant: 'striped' },
-  { day: 'F', label: 'Friday', height: 58, value: 45, variant: 'striped' },
-  { day: 'S', label: 'Saturday', height: 70, value: 57, variant: 'striped' },
+// Sunday → Saturday, same order as Date#getDay()
+export const WEEK_DAYS = [
+  { short: 'Sun', label: 'Sunday' },
+  { short: 'Mon', label: 'Monday' },
+  { short: 'Tue', label: 'Tuesday' },
+  { short: 'Wed', label: 'Wednesday' },
+  { short: 'Thu', label: 'Thursday' },
+  { short: 'Fri', label: 'Friday' },
+  { short: 'Sat', label: 'Saturday' },
 ]
+
+// % of planned tasks completed per day
+export const analyticsWeeks = {
+  this: [38, 66, 74, 92, 81, 45, 57],
+  last: [30, 52, 61, 70, 66, 40, 48],
+}

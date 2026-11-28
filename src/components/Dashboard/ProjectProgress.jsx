@@ -1,73 +1,108 @@
+import { useState } from 'react'
 import { useDashboard } from '../../store/DashboardContext'
 
-// Semi-circle gauge built with SVG stroke-dasharray, driven by real project counts.
+// Segmented semi-circle gauge. pathLength="100" lets us work in percentages.
 const R = 80
-const HALF = Math.PI * R // length of the half circle
 const ARC = `M ${100 - R} 100 A ${R} ${R} 0 0 1 ${100 + R} 100`
+const GAP = 1.2 // gap between segments, in % of the arc
+
+const SEGMENTS = [
+  { key: 'ended', label: 'Completed', stroke: '#1f7a4d' },
+  { key: 'running', label: 'In Progress', stroke: '#14452c' },
+  { key: 'pending', label: 'Pending', stroke: 'url(#progress-hatch)' },
+]
 
 export default function ProjectProgress() {
-  const { stats } = useDashboard()
-  const total = stats.total || 1
-  const endedShare = stats.ended / total
-  const runningShare = stats.running / total
-  const percent = stats.total ? Math.floor(endedShare * 100) : 0
+  const { stats, state, dispatch } = useDashboard()
+  const [hovered, setHovered] = useState(null)
+  const total = stats.total
 
-  const completedLen = endedShare * HALF
-  const runningLen = (endedShare + runningShare) * HALF
+  // build arc segments; each starts where the previous ones end
+  const pcts = SEGMENTS.map((s) => (total ? (stats[s.key] / total) * 100 : 0))
+  const segments = SEGMENTS.map((s, i) => ({
+    ...s,
+    count: stats[s.key],
+    pct: pcts[i],
+    start: pcts.slice(0, i).reduce((a, b) => a + b, 0),
+  }))
+  const visible = segments.filter((s) => s.pct > 0)
+
+  const focus = segments.find((s) => s.key === hovered)
+  const headline = focus ?? segments[0]
+  const headlinePct = Math.round(headline.pct)
+
+  const toggleFilter = (key) =>
+    dispatch({ type: 'setFilter', filter: state.projectFilter === key ? 'all' : key })
 
   return (
     <div className="card progress-card">
-      <h3 className="card-title">Project Progress</h3>
+      <div className="card-head">
+        <h3 className="card-title">Project Progress</h3>
+        <span className="progress-total">{total} projects</span>
+      </div>
 
       <div className="gauge">
-        <svg viewBox="0 0 200 115" role="img" aria-label={`${percent}% of projects ended`}>
+        <svg viewBox="0 0 200 108" role="img" aria-label={`${headlinePct}% of projects ${headline.label.toLowerCase()}`}>
           <defs>
-            <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <rect width="8" height="8" fill="#fff" />
-              <rect width="3.5" height="8" fill="#9aa8a0" />
+            <pattern id="progress-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="6" height="6" fill="#f1f4f2" />
+              <rect width="2.5" height="6" fill="#9aa8a0" />
             </pattern>
           </defs>
-          {/* pending (hatched) – full arc underneath */}
-          <path d={ARC} fill="none" stroke="url(#hatch)" strokeWidth="34" strokeLinecap="round" />
-          {runningLen > 0 && (
-            <path
-              d={ARC}
-              fill="none"
-              stroke="#14452c"
-              strokeWidth="34"
-              strokeLinecap="round"
-              strokeDasharray={`${runningLen} ${HALF * 2}`}
-              className="gauge-seg"
-            />
-          )}
-          {completedLen > 0 && (
-            <path
-              d={ARC}
-              fill="none"
-              stroke="#1f7a4d"
-              strokeWidth="34"
-              strokeLinecap="round"
-              strokeDasharray={`${completedLen} ${HALF * 2}`}
-              className="gauge-seg"
-            />
-          )}
+
+          {/* background track */}
+          <path d={ARC} pathLength="100" fill="none" stroke="#eef1ef" strokeWidth="22" />
+
+          {visible.map((s) => {
+            const gap = visible.length > 1 ? GAP : 0
+            const len = Math.max(s.pct - gap, 0.5)
+            return (
+              <path
+                key={s.key}
+                d={ARC}
+                pathLength="100"
+                fill="none"
+                stroke={s.stroke}
+                strokeWidth={hovered === s.key ? 26 : 22}
+                strokeDasharray={`${len} 100`}
+                strokeDashoffset={-(s.start + gap / 2)}
+                className={`gauge-seg ${hovered && hovered !== s.key ? 'dim' : ''}`}
+                onMouseEnter={() => setHovered(s.key)}
+                onMouseLeave={() => setHovered(null)}
+              />
+            )
+          })}
         </svg>
+
         <div className="gauge-label">
-          <strong>{percent}%</strong>
-          <span>Project Ended</span>
+          <strong>{headlinePct}%</strong>
+          <span>
+            {focus ? focus.label : 'Project Ended'} · {headline.count} of {total}
+          </span>
         </div>
       </div>
 
-      <div className="legend">
-        <span title={`${stats.ended} projects`}>
-          <i className="dot completed" /> Completed
-        </span>
-        <span title={`${stats.running} projects`}>
-          <i className="dot progress" /> In Progress
-        </span>
-        <span title={`${stats.pending} projects`}>
-          <i className="dot pending" /> Pending
-        </span>
+      <div className="progress-legend">
+        {segments.map((s) => (
+          <button
+            type="button"
+            key={s.key}
+            className={`legend-tile ${s.key} ${hovered === s.key ? 'hover' : ''}`}
+            aria-pressed={state.projectFilter === s.key}
+            onMouseEnter={() => setHovered(s.key)}
+            onMouseLeave={() => setHovered(null)}
+            onFocus={() => setHovered(s.key)}
+            onBlur={() => setHovered(null)}
+            onClick={() => toggleFilter(s.key)}
+            title={`Show ${s.label.toLowerCase()} projects in the project list`}
+          >
+            <span className="legend-name">
+              <i className={`dot ${s.key}`} /> {s.label}
+            </span>
+            <span className="legend-count">{s.count}</span>
+            <span className="legend-pct">{Math.round(s.pct)}%</span>
+          </button>
+        ))}
       </div>
     </div>
   )
