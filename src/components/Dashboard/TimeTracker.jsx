@@ -2,8 +2,6 @@ import { useEffect, useState } from 'react'
 import { PauseIcon, PlayIcon, StopIcon } from '../Icons'
 import { useDashboard } from '../../store/DashboardContext'
 
-const START = 1 * 3600 + 24 * 60 + 8 // 01:24:08
-
 const format = (total) => {
   const h = String(Math.floor(total / 3600)).padStart(2, '0')
   const m = String(Math.floor((total % 3600) / 60)).padStart(2, '0')
@@ -13,8 +11,8 @@ const format = (total) => {
 
 export default function TimeTracker() {
   const { notify } = useDashboard()
-  const [seconds, setSeconds] = useState(START)
-  const [running, setRunning] = useState(true)
+  const [seconds, setSeconds] = useState(0)
+  const [running, setRunning] = useState(false)
 
   useEffect(() => {
     if (!running) return undefined
