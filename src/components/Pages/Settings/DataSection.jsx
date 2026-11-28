@@ -51,7 +51,7 @@ export default function DataSection() {
       <div className="sub-card action-row">
         <div>
           <h3>Import data</h3>
-          <p>Add projects and members from a JSON file exported earlier.</p>
+          <p>Add projects and members from a JSON or CSV file.</p>
         </div>
         <ImportButton />
       </div>

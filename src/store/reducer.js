@@ -86,8 +86,11 @@ export function reducer(state, action) {
     case 'importData':
       return {
         ...state,
-        projects: [...action.projects, ...state.projects],
-        members: [...state.members, ...action.members],
+        projects: action.mode === 'replace' ? action.projects : [...action.projects, ...state.projects],
+        members:
+          action.mode === 'replace' && action.members.length
+            ? action.members
+            : [...state.members, ...action.members],
       }
     case 'cycleProject':
       return {
