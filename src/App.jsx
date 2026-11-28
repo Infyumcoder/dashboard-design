@@ -18,7 +18,7 @@ function App() {
   const navigate = (name) => {
     setPage(name)
     setSidebarOpen(false)
-    window.scrollTo({ top: 0 })
+    document.querySelector('.app-main > .dashboard')?.scrollTo({ top: 0 })
   }
 
   if (!loggedIn) {

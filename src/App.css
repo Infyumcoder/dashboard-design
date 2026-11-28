@@ -4,8 +4,15 @@
   gap: 12px;
   width: 100%;
   padding: 12px;
-  min-height: 100vh;
+  /* lock the shell to the screen: sidebar + header stay put, only the page body scrolls */
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
   background: #fff;
+}
+
+.app-shell > .sidebar {
+  overflow-y: auto;
 }
 
 .app-main {
@@ -13,6 +20,19 @@
   flex-direction: column;
   gap: 12px;
   min-width: 0;
+  min-height: 0;
+}
+
+.app-main > .header {
+  flex-shrink: 0;
+}
+
+/* the highlighted body area is the only scroll container */
+.app-main > .dashboard {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .backdrop {
