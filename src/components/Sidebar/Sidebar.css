@@ -1,0 +1,159 @@
+.sidebar {
+  background: var(--panel);
+  border-radius: var(--radius-lg);
+  padding: 24px 0 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 22px;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 36px;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.nav-title {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0 22px;
+  margin: 0 0 12px;
+}
+
+.sidebar ul {
+  list-style: none;
+  margin: 0 0 32px;
+  padding: 0;
+}
+
+.nav-item {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 22px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  color: var(--muted);
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.15s;
+}
+
+.nav-item:hover {
+  color: var(--text);
+}
+
+.nav-item.active {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.nav-item.active svg {
+  color: var(--green);
+}
+
+.nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 5px;
+  border-radius: 0 6px 6px 0;
+  background: var(--green);
+}
+
+.nav-badge {
+  margin-left: auto;
+  background: var(--green-dark);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+/* Download app card */
+.app-promo {
+  margin: auto 14px 0;
+  padding: 18px 14px 14px;
+  border-radius: 18px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 110% 30%, rgba(60, 200, 110, 0.55), transparent 45%),
+    repeating-radial-gradient(circle at 120% 40%, transparent 0 10px, rgba(255, 255, 255, 0.06) 10px 11px),
+    #0b1f14;
+}
+
+.app-promo-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  margin-bottom: 10px;
+}
+
+.app-promo h4 {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.app-promo p {
+  margin: 0 0 18px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.app-promo button {
+  width: 100%;
+  border: 0;
+  border-radius: 999px;
+  padding: 11px;
+  background: var(--green);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.app-promo button:hover {
+  background: var(--green-dark);
+}
+
+/* Mobile: off-canvas sidebar */
+@media (max-width: 900px) {
+  .sidebar {
+    position: fixed;
+    inset: 12px auto 12px 12px;
+    width: 250px;
+    z-index: 30;
+    transform: translateX(-120%);
+    transition: transform 0.25s ease;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    overflow-y: auto;
+  }
+
+  .sidebar.open {
+    transform: none;
+  }
+}
