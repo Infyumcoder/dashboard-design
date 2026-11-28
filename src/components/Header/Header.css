@@ -171,6 +171,27 @@
   align-items: center;
   gap: 10px;
   margin-left: 6px;
+  border: 0;
+  background: none;
+  padding: 4px 8px 4px 4px;
+  border-radius: 999px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.profile:hover {
+  background: #fff;
+}
+
+.profile-info strong,
+.profile-info span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 180px;
 }
 
 .profile-info {

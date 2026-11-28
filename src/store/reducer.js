@@ -3,6 +3,8 @@ import {
   initialMembers,
   initialNotifications,
   initialMessages,
+  initialProfile,
+  initialSettings,
   isoFromToday,
   SHAPES,
   AVATAR_COLORS,
@@ -41,6 +43,15 @@ export function makeMember({ name, task, status }, index = 0) {
   }
 }
 
+// saved settings may be from an older version: fill in any missing keys
+function mergeSettings(saved) {
+  const out = {}
+  for (const section of Object.keys(initialSettings)) {
+    out[section] = { ...initialSettings[section], ...(saved?.[section] ?? {}) }
+  }
+  return out
+}
+
 export function loadInitialState() {
   let saved = null
   try {
@@ -51,6 +62,8 @@ export function loadInitialState() {
   return {
     projects: Array.isArray(saved?.projects) ? saved.projects : initialProjects,
     members: Array.isArray(saved?.members) ? saved.members : initialMembers,
+    profile: { ...initialProfile, ...(saved?.profile ?? {}) },
+    settings: mergeSettings(saved?.settings),
     notifications: initialNotifications,
     messages: initialMessages,
     query: '',
@@ -58,9 +71,9 @@ export function loadInitialState() {
   }
 }
 
-export function saveState({ projects, members }) {
+export function saveState({ projects, members, profile, settings }) {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ projects, members }))
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ projects, members, profile, settings }))
   } catch {
     // storage blocked (private mode etc.) – the app still works in memory
   }
@@ -100,6 +113,18 @@ export function reducer(state, action) {
       return { ...state, query: action.query }
     case 'setFilter':
       return { ...state, projectFilter: action.filter }
+    case 'updateProfile':
+      return { ...state, profile: { ...state.profile, ...action.values } }
+    case 'updateSettings':
+      return {
+        ...state,
+        settings: {
+          ...state.settings,
+          [action.section]: { ...state.settings[action.section], ...action.values },
+        },
+      }
+    case 'resetData':
+      return { ...state, projects: initialProjects, members: initialMembers, projectFilter: 'all' }
     case 'markRead':
       return { ...state, [action.kind]: state[action.kind].map((n) => ({ ...n, read: true })) }
     default:

@@ -4,6 +4,8 @@ import ProjectAnalytics from '../Dashboard/ProjectAnalytics'
 import ProjectProgress from '../Dashboard/ProjectProgress'
 import TimeTracker from '../Dashboard/TimeTracker'
 import Reminders from '../Dashboard/Reminders'
+import SettingsPage from './Settings/SettingsPage'
+import HelpPage from './Help/HelpPage'
 import '../Dashboard/Dashboard.css'
 
 const subtitles = {
@@ -62,6 +64,12 @@ export default function Page({ name }) {
           <TimeTracker />
         </div>
       )
+      break
+    case 'Settings':
+      content = <SettingsPage />
+      break
+    case 'Help':
+      content = <HelpPage />
       break
     default:
       content = <ComingSoon title={name} />

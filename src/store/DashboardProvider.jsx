@@ -18,7 +18,15 @@ export default function DashboardProvider({ children }) {
     return () => clearTimeout(id)
   }, [toast])
 
-  const notify = useCallback((message) => setToast({ id: Date.now(), message }), [])
+  // respects Settings → Notifications → "Pop-up messages"; `force` is for confirmations
+  // the user must see (e.g. turning pop-ups back on)
+  const toastsOn = state.settings.notifications.toasts
+  const notify = useCallback(
+    (message, { force = false } = {}) => {
+      if (toastsOn || force) setToast({ id: Date.now(), message })
+    },
+    [toastsOn],
+  )
 
   const stats = useMemo(() => {
     const count = (s) => state.projects.filter((p) => p.status === s).length

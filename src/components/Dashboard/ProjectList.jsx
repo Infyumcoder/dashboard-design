@@ -3,6 +3,7 @@ import { PlusIcon, TrashIcon, CloseIcon } from '../Icons'
 import { useDashboard } from '../../store/DashboardContext'
 import { PROJECT_STATUS_LABEL } from '../../store/reducer'
 import AddProjectModal from './AddProjectModal'
+import { formatDate } from '../../utils/format'
 
 function ProjectIcon({ shape }) {
   switch (shape) {
@@ -47,8 +48,6 @@ function ProjectIcon({ shape }) {
   }
 }
 
-const formatDate = (iso) =>
-  new Date(`${iso}T00:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
 
 const todayIso = () => new Date().toISOString().slice(0, 10)
 
@@ -112,7 +111,7 @@ export default function ProjectList({ showAll = false }) {
                 <div className="project-text">
                   <p className={`project-name ${p.status === 'ended' ? 'done' : ''}`}>{p.name}</p>
                   <p className={`project-due ${overdue ? 'overdue' : ''}`}>
-                    Due date: {formatDate(p.due)}
+                    Due date: {formatDate(p.due, state.settings.preferences.dateFormat)}
                     {overdue && ' · Overdue'}
                   </p>
                 </div>

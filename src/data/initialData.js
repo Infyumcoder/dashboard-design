@@ -64,6 +64,43 @@ export const initialMessages = [
   { id: 'msg3', text: 'Arc Company: Looking forward to the call', time: 'Yesterday', read: true },
 ]
 
+export const initialProfile = {
+  name: 'Totok Michael',
+  email: 'tmichael20@mail.com',
+  phone: '',
+  role: 'Project Manager',
+  location: '',
+  bio: '',
+  avatarColor: '#f4c7c3',
+}
+
+const detectTimezone = () => {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
+  } catch {
+    return 'UTC'
+  }
+}
+
+export const initialSettings = {
+  notifications: {
+    emailAssigned: true,
+    emailStatus: true,
+    emailWeekly: false,
+    appMentions: true,
+    appMeetings: true,
+    toasts: true,
+  },
+  preferences: {
+    timezone: detectTimezone(),
+    dateFormat: 'MMM D, YYYY',
+    defaultStatus: 'pending',
+  },
+  security: {
+    twoFactor: false,
+  },
+}
+
 // Sunday → Saturday, same order as Date#getDay()
 export const WEEK_DAYS = [
   { short: 'Sun', label: 'Sunday' },

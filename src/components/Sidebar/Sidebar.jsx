@@ -44,7 +44,7 @@ function NavItem({ item, active, badge, onClick }) {
 }
 
 export default function Sidebar({ open, page, onNavigate, onLogout }) {
-  const { stats, notify } = useDashboard()
+  const { stats } = useDashboard()
   const openTasks = stats.running + stats.pending
   const taskBadge = openTasks > 99 ? '99+' : String(openTasks)
 

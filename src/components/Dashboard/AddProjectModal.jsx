@@ -8,7 +8,7 @@ export default function AddProjectModal({ onClose }) {
   const { state, dispatch, notify } = useDashboard()
   const [name, setName] = useState('')
   const [due, setDue] = useState(isoFromToday(7))
-  const [status, setStatus] = useState('pending')
+  const [status, setStatus] = useState(state.settings.preferences.defaultStatus)
   const [error, setError] = useState('')
 
   const submit = (e) => {

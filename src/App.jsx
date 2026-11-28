@@ -6,7 +6,7 @@ import Page from './components/Pages/Pages'
 import Modal from './components/common/Modal'
 import Toast from './components/common/Toast'
 import { LogoIcon } from './components/Icons'
-import DashboardProvider from './store/DashboardProvider'
+import { useDashboard } from './store/DashboardContext'
 import './App.css'
 
 function App() {
@@ -14,6 +14,8 @@ function App() {
   const [page, setPage] = useState('Dashboard')
   const [confirmLogout, setConfirmLogout] = useState(false)
   const [loggedIn, setLoggedIn] = useState(true)
+  const { state } = useDashboard()
+  const firstName = state.profile.name.split(' ')[0] || 'there'
 
   const navigate = (name) => {
     setPage(name)
@@ -27,7 +29,7 @@ function App() {
         <div className="logged-out-card">
           <LogoIcon size={44} />
           <h2>You're logged out</h2>
-          <p>See you soon, Totok!</p>
+          <p>See you soon, {firstName}!</p>
           <button
             type="button"
             className="btn btn-primary btn-block"
@@ -44,7 +46,7 @@ function App() {
   }
 
   return (
-    <DashboardProvider>
+    <>
       <div className="app-shell">
         <Sidebar
           open={sidebarOpen}
@@ -58,7 +60,7 @@ function App() {
         {sidebarOpen && <div className="backdrop" onClick={() => setSidebarOpen(false)} />}
 
         <div className="app-main">
-          <Header onMenuClick={() => setSidebarOpen(true)} />
+          <Header onMenuClick={() => setSidebarOpen(true)} onProfileClick={() => navigate('Settings')} />
           {page === 'Dashboard' ? <Dashboard onNavigate={navigate} /> : <Page name={page} />}
         </div>
       </div>
@@ -85,7 +87,7 @@ function App() {
       )}
 
       <Toast />
-    </DashboardProvider>
+    </>
   )
 }
 

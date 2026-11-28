@@ -2,9 +2,10 @@ import { useEffect, useRef } from 'react'
 import { SearchIcon, MailIcon, BellIcon, MenuIcon, CloseIcon } from '../Icons'
 import { useDashboard } from '../../store/DashboardContext'
 import HeaderDropdown from './HeaderDropdown'
+import { initialsOf } from '../../utils/format'
 import './Header.css'
 
-export default function Header({ onMenuClick }) {
+export default function Header({ onMenuClick, onProfileClick }) {
   const { state, dispatch } = useDashboard()
   const inputRef = useRef(null)
 
@@ -62,15 +63,15 @@ export default function Header({ onMenuClick }) {
           onMarkRead={() => dispatch({ type: 'markRead', kind: 'notifications' })}
         />
 
-        <div className="profile">
-          <div className="avatar avatar-lg" style={{ background: '#f4c7c3' }}>
-            TM
+        <button type="button" className="profile" onClick={onProfileClick} aria-label="Open my profile settings">
+          <div className="avatar avatar-lg" style={{ background: state.profile.avatarColor }}>
+            {initialsOf(state.profile.name)}
           </div>
           <div className="profile-info">
-            <strong>Totok Michael</strong>
-            <span>tmichael20@mail.com</span>
+            <strong>{state.profile.name}</strong>
+            <span>{state.profile.email}</span>
           </div>
-        </div>
+        </button>
       </div>
     </header>
   )
