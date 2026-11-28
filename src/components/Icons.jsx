@@ -20,11 +20,11 @@ function Svg({ size = 20, children, ...props }) {
 
 export const LogoIcon = ({ size = 36 }) => (
   <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
-    <circle cx="20" cy="20" r="18" fill="none" stroke="#1f7a4d" strokeWidth="4" />
+    <circle cx="20" cy="20" r="18" fill="none" style={{ stroke: 'var(--accent)' }} strokeWidth="4" />
     <path
       d="M20 29c-5-3-8-6-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 28 19c0 4-3 7-8 10z"
       fill="none"
-      stroke="#1f7a4d"
+      style={{ stroke: 'var(--accent)' }}
       strokeWidth="3.5"
       strokeLinejoin="round"
     />
@@ -132,5 +132,25 @@ export const CloseIcon = (p) => <Svg {...p}><path d="M6 6l12 12M18 6L6 18" /></S
 export const TrashIcon = (p) => (
   <Svg {...p}>
     <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" />
+  </Svg>
+)
+
+export const SunIcon = (p) => (
+  <Svg {...p}>
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+  </Svg>
+)
+
+export const MoonIcon = (p) => (
+  <Svg {...p}>
+    <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" />
+  </Svg>
+)
+
+export const MonitorIcon = (p) => (
+  <Svg {...p}>
+    <rect x="3" y="4" width="18" height="12" rx="2" />
+    <path d="M8 20h8M12 16v4" />
   </Svg>
 )

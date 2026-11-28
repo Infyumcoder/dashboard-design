@@ -1,16 +1,88 @@
 :root {
-  --text: #161a17;
-  --muted: #8a918c;
-  --panel: #f5f6f5;
   --green: #1f7a4d;
   --green-dark: #14452c;
   --radius: 20px;
   --radius-lg: 24px;
 
+  /* light theme (default) */
+  --bg: #e9eae9;
+  --shell: #ffffff;
+  --panel: #f5f6f5;
+  --surface: #ffffff;
+  --text: #161a17;
+  --muted: #8a918c;
+  --border: #e3e7e4;
+  --input-border: #dfe3e0;
+  --divider: #f0f2f1;
+  --hover: #eef3ef;
+  --tint: #e5f3ea;
+  --track: #d5dbd7;
+  --accent: #1f7a4d;
+  --accent-strong: #14452c;
+  --c-ended: #1f7a4d;
+  --c-running: #14452c;
+  --bar: #cfe9d9;
+  --bar-hover: #a8d8bb;
+  --hatch: #c3ccc6;
+  --gauge-track: #eef1ef;
+  --gauge-hatch: #9aa8a0;
+  --scroll-thumb: #a9cdb8;
+  --danger-tint: #fff0ec;
+  --danger-border: #f5c6b8;
+  --warn-tint: #fff8eb;
+  --warn-border: #f2d39b;
+  --success-border: #9fd3b4;
+  --neutral-tint: #f4f5f6;
+  --tooltip: #161a17;
+  --danger-text: #c92a2a;
+  color-scheme: light;
+
   font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--text);
-  background: #e9eae9;
+  background: var(--bg);
   -webkit-font-smoothing: antialiased;
+}
+
+/* dark theme */
+:root[data-theme='dark'] {
+  --bg: #070a08;
+  --shell: #0e1210;
+  --panel: #161b18;
+  --surface: #1f2622;
+  --text: #e6ebe7;
+  --muted: #8e9891;
+  --border: #2d3530;
+  --input-border: #38423c;
+  --divider: #283029;
+  --hover: #29322d;
+  --tint: rgba(52, 165, 106, 0.16);
+  --track: #3a443e;
+  --accent: #4cc285;
+  --accent-strong: #7ad6a5;
+  --c-ended: #34a56a;
+  --c-running: #1c5e3d;
+  --bar: #24412f;
+  --bar-hover: #2f5a40;
+  --hatch: #46524a;
+  --gauge-track: #262e29;
+  --gauge-hatch: #6f7d74;
+  --scroll-thumb: #2f5a40;
+  --danger-tint: rgba(217, 72, 15, 0.14);
+  --danger-border: rgba(217, 72, 15, 0.4);
+  --warn-tint: rgba(201, 133, 26, 0.14);
+  --warn-border: rgba(201, 133, 26, 0.4);
+  --success-border: rgba(76, 194, 133, 0.4);
+  --neutral-tint: #262d29;
+  --tooltip: #3a463f;
+  --danger-text: #ff8a7a;
+  color-scheme: dark;
+}
+
+/* smooth switch between themes (not on first paint) */
+:root.theme-anim *,
+:root.theme-anim *::before,
+:root.theme-anim *::after {
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease !important;
 }
 
 *,
@@ -21,7 +93,7 @@
 
 body {
   margin: 0;
-  background: #e9eae9;
+  background: var(--bg);
 }
 
 button:focus-visible,
@@ -41,7 +113,7 @@ input:focus-visible {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #a9cdb8;
+  background: var(--scroll-thumb);
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: padding-box;
@@ -65,6 +137,6 @@ input:focus-visible {
 @supports (-moz-appearance: none) {
   * {
     scrollbar-width: thin;
-    scrollbar-color: #a9cdb8 transparent;
+    scrollbar-color: var(--scroll-thumb) transparent;
   }
 }

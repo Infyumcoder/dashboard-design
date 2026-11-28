@@ -8,7 +8,7 @@
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
-  background: #fff;
+  background: var(--shell);
 }
 
 .app-shell > .sidebar {
@@ -48,7 +48,7 @@
 }
 
 .logged-out-card {
-  background: #fff;
+  background: var(--surface);
   border-radius: var(--radius-lg);
   padding: 36px 28px;
   max-width: 380px;

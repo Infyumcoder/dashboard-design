@@ -96,6 +96,7 @@ export const initialSettings = {
     timezone: detectTimezone(),
     dateFormat: 'MMM D, YYYY',
     defaultStatus: 'pending',
+    theme: 'light', // light | dark | system
   },
   security: {
     twoFactor: false,

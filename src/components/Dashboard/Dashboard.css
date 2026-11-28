@@ -60,13 +60,13 @@
 }
 
 .btn-outline {
-  background: #fff;
+  background: var(--surface);
   color: var(--text);
   border-color: var(--green-dark);
 }
 
 .btn-outline:hover {
-  background: #eef6f0;
+  background: var(--tint);
 }
 
 .btn-sm {
@@ -113,7 +113,7 @@
 
 /* ---------- Card base ---------- */
 .card {
-  background: #fff;
+  background: var(--surface);
   border-radius: var(--radius);
   padding: 18px;
   min-width: 0;
@@ -138,7 +138,7 @@
   height: 30px;
   border-radius: 50%;
   border: 1.5px solid var(--text);
-  background: #fff;
+  background: var(--surface);
   color: var(--text);
   display: grid;
   place-items: center;
@@ -169,7 +169,7 @@
 .stat-note {
   margin: 0;
   font-size: 12px;
-  color: var(--green);
+  color: var(--accent);
   display: flex;
   align-items: center;
   gap: 6px;
@@ -190,7 +190,7 @@
 
 .stat-card.highlight .circle-btn {
   border-color: #fff;
-  color: var(--green-dark);
+  color: var(--accent-strong);
 }
 
 .stat-card.highlight .stat-note {
@@ -228,7 +228,7 @@
 }
 
 .segmented button[aria-pressed='true'] {
-  background: #fff;
+  background: var(--surface);
   color: var(--text);
   font-weight: 500;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
@@ -258,8 +258,8 @@
   border-radius: 999px;
 }
 
-.analytics-kpi .trend.up   { background: #e5f3ea; color: var(--green); }
-.analytics-kpi .trend.down { background: #fff0ec; color: #d9480f; }
+.analytics-kpi .trend.up   { background: var(--tint); color: var(--accent); }
+.analytics-kpi .trend.down { background: var(--danger-tint); color: #d9480f; }
 
 /* chart: y-axis gridlines behind 7 equal columns */
 .chart {
@@ -288,12 +288,12 @@
 .grid-line {
   position: relative;
   height: 0;
-  border-top: 1px dashed #e3e7e4;
+  border-top: 1px dashed var(--border);
 }
 
 .grid-line:last-child {
   border-top-style: solid;
-  border-color: #d8ddd9;
+  border-color: var(--border);
 }
 
 .grid-line span {
@@ -343,21 +343,21 @@
   transition: height 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.2s;
 }
 
-.chart-bar.past     { background: #cfe9d9; }
+.chart-bar.past     { background: var(--bar); }
 .chart-bar.active   { background: var(--green); }
 .chart-bar.upcoming {
-  background: repeating-linear-gradient(-45deg, #fff 0 4px, #c3ccc6 4px 6px);
-  box-shadow: inset 0 0 0 1px #c7cfca;
+  background: repeating-linear-gradient(-45deg, var(--surface) 0 4px, var(--hatch) 4px 6px);
+  box-shadow: inset 0 0 0 1px var(--hatch);
 }
 
-.chart-col:hover .chart-bar.past { background: #a8d8bb; }
+.chart-col:hover .chart-bar.past { background: var(--bar-hover); }
 
 .chart-tip {
   position: absolute;
   bottom: calc(100% + 8px);
   left: 50%;
   transform: translateX(-50%);
-  background: var(--text);
+  background: var(--tooltip);
   color: #fff;
   font-size: 11px;
   font-weight: 500;
@@ -374,7 +374,7 @@
   left: 50%;
   transform: translateX(-50%);
   border: 5px solid transparent;
-  border-top-color: var(--text);
+  border-top-color: var(--tooltip);
 }
 
 .chart-day {
@@ -411,7 +411,7 @@
   margin: 20px 0 6px;
   font-size: 20px;
   font-weight: 500;
-  color: var(--green-dark);
+  color: var(--accent-strong);
   line-height: 1.2;
 }
 
@@ -501,9 +501,9 @@
   flex-shrink: 0;
 }
 
-.status.completed { color: #1f7a4d; border-color: #9fd3b4; background: #effaf3; }
-.status.progress  { color: #c9851a; border-color: #f2d39b; background: #fff8eb; }
-.status.pending   { color: #d9480f; border-color: #f5b5a1; background: #fff3ef; }
+.status.completed { color: var(--accent); border-color: var(--success-border); background: var(--tint); }
+.status.progress  { color: #c9851a; border-color: var(--warn-border); background: var(--warn-tint); }
+.status.pending   { color: #d9480f; border-color: var(--danger-border); background: var(--danger-tint); }
 
 /* Shared avatar (also used in header) */
 .avatar {
@@ -618,12 +618,12 @@
 }
 
 .legend-tile.hover {
-  background: #eaf4ee;
+  background: var(--tint);
 }
 
 .legend-tile[aria-pressed='true'] {
   border-color: var(--green);
-  background: #eaf4ee;
+  background: var(--tint);
 }
 
 .legend-name {
@@ -680,8 +680,8 @@
     display: none;
   }
 
-  .legend-tile.ended   { box-shadow: inset 3px 0 0 #1f7a4d; }
-  .legend-tile.running { box-shadow: inset 3px 0 0 #14452c; }
+  .legend-tile.ended   { box-shadow: inset 3px 0 0 var(--c-ended); }
+  .legend-tile.running { box-shadow: inset 3px 0 0 var(--c-running); }
   .legend-tile.pending { box-shadow: inset 3px 0 0 #9aa8a0; }
 }
 
@@ -692,9 +692,9 @@
   display: inline-block;
   flex-shrink: 0;
 }
-.dot.ended   { background: #1f7a4d; }
-.dot.running { background: #14452c; }
-.dot.pending { background: repeating-linear-gradient(-45deg, #f1f4f2 0 2px, #8c9a92 2px 4px); }
+.dot.ended   { background: var(--c-ended); }
+.dot.running { background: var(--c-running); }
+.dot.pending { background: repeating-linear-gradient(-45deg, var(--surface) 0 2px, #8c9a92 2px 4px); }
 
 /* ---------- Time tracker ---------- */
 .time-tracker {
@@ -752,8 +752,8 @@
   border: 0;
   border-radius: 999px;
   padding: 5px 10px;
-  background: #e5f3ea;
-  color: var(--green-dark);
+  background: var(--tint);
+  color: var(--accent-strong);
   font: inherit;
   font-size: 12px;
   cursor: pointer;
@@ -830,9 +830,9 @@ button.status {
   cursor: pointer;
 }
 
-.status-btn.running { color: #1f7a4d; border-color: #9fd3b4; background: #effaf3; }
-.status-btn.pending { color: #c9851a; border-color: #f2d39b; background: #fff8eb; }
-.status-btn.ended   { color: #6c757d; border-color: #d5d9dc; background: #f4f5f6; }
+.status-btn.running { color: var(--accent); border-color: var(--success-border); background: var(--tint); }
+.status-btn.pending { color: #c9851a; border-color: var(--warn-border); background: var(--warn-tint); }
+.status-btn.ended   { color: var(--muted); border-color: var(--border); background: var(--neutral-tint); }
 
 .row-delete {
   border: 0;
@@ -850,7 +850,7 @@ button.status {
 }
 
 .row-delete:hover {
-  background: #fff0ec;
+  background: var(--danger-tint);
   color: #d9480f;
 }
 
@@ -886,7 +886,7 @@ li:hover > .row-delete,
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: #d5ddd8;
+  background: var(--track);
   cursor: pointer;
   transition: width 0.2s;
 }

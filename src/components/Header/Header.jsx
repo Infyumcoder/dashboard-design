@@ -1,12 +1,12 @@
 import { useEffect, useRef } from 'react'
-import { SearchIcon, MailIcon, BellIcon, MenuIcon, CloseIcon } from '../Icons'
+import { SearchIcon, MailIcon, BellIcon, MenuIcon, CloseIcon, SunIcon, MoonIcon } from '../Icons'
 import { useDashboard } from '../../store/DashboardContext'
 import HeaderDropdown from './HeaderDropdown'
 import ProfileMenu from './ProfileMenu'
 import './Header.css'
 
 export default function Header({ onMenuClick, onNavigate }) {
-  const { state, dispatch } = useDashboard()
+  const { state, dispatch, theme } = useDashboard()
   const inputRef = useRef(null)
 
   // ⌘F / Ctrl+F focuses the search box (as shown in the design)
@@ -23,6 +23,8 @@ export default function Header({ onMenuClick, onNavigate }) {
   }, [])
 
   const setQuery = (query) => dispatch({ type: 'setQuery', query })
+  const toggleTheme = () =>
+    dispatch({ type: 'updateSettings', section: 'preferences', values: { theme: theme === 'dark' ? 'light' : 'dark' } })
 
   return (
     <header className="header">
@@ -50,6 +52,15 @@ export default function Header({ onMenuClick, onNavigate }) {
       </label>
 
       <div className="header-actions">
+        <button
+          type="button"
+          className="icon-btn theme-btn"
+          onClick={toggleTheme}
+          aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+        >
+          {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+        </button>
         <HeaderDropdown
           icon={<MailIcon />}
           label="Messages"

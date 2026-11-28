@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react'
 import { useDashboard } from '../../../store/DashboardContext'
 import { DATE_FORMATS, formatDate } from '../../../utils/format'
+import { SunIcon, MoonIcon, MonitorIcon } from '../../Icons'
+
+const THEMES = [
+  { value: 'light', label: 'Light', icon: SunIcon },
+  { value: 'dark', label: 'Dark', icon: MoonIcon },
+  { value: 'system', label: 'System', icon: MonitorIcon },
+]
 
 const COMMON_ZONES = [
   'Asia/Kolkata',
@@ -48,6 +55,38 @@ export default function PreferencesSection() {
       <div className="section-head">
         <h2>Preferences</h2>
         <p>Make the dashboard work the way you do. Changes are saved automatically.</p>
+      </div>
+
+      <div className="sub-card">
+        <div>
+          <h3>Appearance</h3>
+          <p>Choose light or dark, or follow your device setting.</p>
+        </div>
+        <div className="theme-options" role="radiogroup" aria-label="Theme">
+          {THEMES.map((t) => {
+            const Icon = t.icon
+            const on = (prefs.theme ?? 'light') === t.value
+            return (
+              <button
+                key={t.value}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                className={`theme-option ${t.value} ${on ? 'on' : ''}`}
+                onClick={() => update({ theme: t.value }, `${t.label} theme on`)}
+              >
+                <span className="theme-preview" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span className="theme-label">
+                  <Icon size={16} /> {t.label}
+                </span>
+              </button>
+            )
+          })}
+        </div>
       </div>
 
       <div className="sub-card">

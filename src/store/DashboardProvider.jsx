@@ -2,9 +2,35 @@ import { useCallback, useEffect, useMemo, useReducer, useState } from 'react'
 import { DashboardContext } from './DashboardContext'
 import { reducer, loadInitialState, saveState } from './reducer'
 
+const prefersDark = () => globalThis.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false
+
 export default function DashboardProvider({ children }) {
   const [state, dispatch] = useReducer(reducer, undefined, loadInitialState)
   const [toast, setToast] = useState(null)
+  const [systemDark, setSystemDark] = useState(prefersDark)
+
+  // follow the OS setting while the theme is "system"
+  useEffect(() => {
+    const mq = globalThis.matchMedia?.('(prefers-color-scheme: dark)')
+    if (!mq) return undefined
+    const onChange = (e) => setSystemDark(e.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+
+  const themePref = state.settings.preferences.theme
+  const theme = themePref === 'system' ? (systemDark ? 'dark' : 'light') : themePref === 'dark' ? 'dark' : 'light'
+
+  // apply the theme to <html>; animate colours only when switching, not on first load
+  useEffect(() => {
+    const root = document.documentElement
+    if (root.dataset.theme === theme) return undefined
+    const first = !root.dataset.theme
+    if (!first) root.classList.add('theme-anim')
+    root.dataset.theme = theme
+    const id = setTimeout(() => root.classList.remove('theme-anim'), 300)
+    return () => clearTimeout(id)
+  }, [theme])
 
   // persist projects + members
   useEffect(() => {
@@ -39,8 +65,8 @@ export default function DashboardProvider({ children }) {
   }, [state.projects])
 
   const value = useMemo(
-    () => ({ state, dispatch, stats, notify, toast }),
-    [state, stats, notify, toast],
+    () => ({ state, dispatch, stats, notify, toast, theme }),
+    [state, stats, notify, toast, theme],
   )
 
   return <DashboardContext.Provider value={value}>{children}</DashboardContext.Provider>

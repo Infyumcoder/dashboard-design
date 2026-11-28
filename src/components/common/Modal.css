@@ -12,7 +12,7 @@
 .modal {
   width: 100%;
   max-width: 420px;
-  background: #fff;
+  background: var(--surface);
   border-radius: var(--radius-lg);
   padding: 22px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
@@ -64,9 +64,9 @@
   font-size: 14px;
   font-weight: 400;
   padding: 11px 14px;
-  border: 1.5px solid #dfe3e0;
+  border: 1.5px solid var(--input-border);
   border-radius: 12px;
-  background: #fff;
+  background: var(--surface);
   color: var(--text);
 }
 
@@ -131,21 +131,21 @@
   align-items: center;
   gap: 10px;
   padding: 26px 16px;
-  border: 1.5px dashed #c7d3cb;
+  border: 1.5px dashed var(--input-border);
   border-radius: 16px;
-  background: #f7faf8;
-  color: var(--green);
+  background: var(--tint);
+  color: var(--accent);
   text-align: center;
   transition: border-color 0.15s, background 0.15s;
 }
 
 .dropzone.dragging {
   border-color: var(--green);
-  background: #e5f3ea;
+  background: var(--tint);
 }
 
 .dropzone.has-error {
-  border-color: #f0b4a6;
+  border-color: var(--danger-border);
 }
 
 .dropzone p {
@@ -171,7 +171,7 @@
   align-items: center;
   gap: 12px;
   padding: 10px 12px;
-  border: 1px solid #eceeed;
+  border: 1px solid var(--border);
   border-radius: 14px;
 }
 
@@ -202,8 +202,8 @@
   border-radius: 10px;
   display: grid;
   place-items: center;
-  background: #e5f3ea;
-  color: var(--green) !important;
+  background: var(--tint);
+  color: var(--accent) !important;
   font-size: 11px !important;
   font-weight: 700;
 }
@@ -254,7 +254,7 @@
 }
 
 .import-preview li + li {
-  border-top: 1px solid #f0f2f1;
+  border-top: 1px solid var(--divider);
 }
 
 .import-preview li > span:first-child {
@@ -288,14 +288,14 @@
   flex-direction: column;
   gap: 2px;
   padding: 10px 12px;
-  border: 1.5px solid #e3e7e4;
+  border: 1.5px solid var(--border);
   border-radius: 12px;
   cursor: pointer;
 }
 
 .import-mode label.on {
   border-color: var(--green);
-  background: #f3faf6;
+  background: var(--tint);
 }
 
 .import-mode input {

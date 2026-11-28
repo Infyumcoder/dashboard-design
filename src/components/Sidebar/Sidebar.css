@@ -62,11 +62,11 @@
 .nav-item.active {
   color: var(--text);
   font-weight: 600;
-  background: #e6eee9;
+  background: var(--tint);
 }
 
 .nav-item.active svg {
-  color: var(--green);
+  color: var(--accent);
 }
 
 .nav-item.active::before {
@@ -162,5 +162,5 @@
 
 .sidebar-logout:hover,
 .sidebar-logout:hover svg {
-  color: #c92a2a;
+  color: var(--danger-text);
 }

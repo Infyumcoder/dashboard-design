@@ -11,6 +11,16 @@
       rel="stylesheet"
     />
     <title>Donezo Dashboard</title>
+    <script>
+      // apply the saved theme before React loads so dark mode does not flash white
+      try {
+        var t = JSON.parse(localStorage.getItem('donezo-data-v1')).settings.preferences.theme
+        if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light'
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light'
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
