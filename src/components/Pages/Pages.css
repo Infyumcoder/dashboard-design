@@ -381,9 +381,7 @@
   padding: 28px 22px;
   color: #fff;
   text-align: center;
-  background:
-    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.14), transparent 50%),
-    linear-gradient(135deg, #2b8a57 0%, #14452c 100%);
+  background: var(--green);
 }
 
 .help-hero h2 {
