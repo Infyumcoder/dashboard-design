@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { SettingsIcon, HelpIcon, LogoutIcon } from '../Icons'
+import { SettingsIcon, HelpIcon } from '../Icons'
 import { useDashboard } from '../../store/DashboardContext'
 import Avatar from '../common/Avatar'
 
-// Avatar button in the header that opens Settings / Help / Logout.
-export default function ProfileMenu({ onNavigate, onLogout }) {
+// Avatar button in the header that opens Settings / Help.
+export default function ProfileMenu({ onNavigate }) {
   const { state } = useDashboard()
   const { profile } = state
   const [open, setOpen] = useState(false)
@@ -63,10 +63,6 @@ export default function ProfileMenu({ onNavigate, onLogout }) {
           </button>
           <button type="button" role="menuitem" className="menu-item" onClick={() => choose(() => onNavigate('Help'))}>
             <HelpIcon size={18} /> Help
-          </button>
-          <hr />
-          <button type="button" role="menuitem" className="menu-item danger" onClick={() => choose(onLogout)}>
-            <LogoutIcon size={18} /> Logout
           </button>
         </div>
       )}

@@ -5,6 +5,7 @@ import {
   CalendarIcon,
   AnalyticsIcon,
   TeamIcon,
+  LogoutIcon,
 } from '../Icons'
 import { useDashboard } from '../../store/DashboardContext'
 import './Sidebar.css'
@@ -35,7 +36,7 @@ function NavItem({ item, active, badge, onClick }) {
   )
 }
 
-export default function Sidebar({ open, page, onNavigate }) {
+export default function Sidebar({ open, page, onNavigate, onLogout }) {
   const { stats } = useDashboard()
   const openTasks = stats.running + stats.pending
   const taskBadge = openTasks > 99 ? '99+' : String(openTasks)
@@ -60,6 +61,11 @@ export default function Sidebar({ open, page, onNavigate }) {
       <nav>
         <ul>{menuItems.map(renderItem)}</ul>
       </nav>
+
+      <button type="button" className="nav-item sidebar-logout" onClick={onLogout}>
+        <LogoutIcon size={20} />
+        <span>Logout</span>
+      </button>
     </aside>
   )
 }

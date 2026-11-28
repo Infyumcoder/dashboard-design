@@ -155,3 +155,12 @@
     transform: none;
   }
 }
+/* Logout pinned to the bottom of the sidebar */
+.sidebar-logout {
+  margin-top: auto;
+}
+
+.sidebar-logout:hover,
+.sidebar-logout:hover svg {
+  color: #c92a2a;
+}

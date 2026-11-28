@@ -5,7 +5,7 @@ import HeaderDropdown from './HeaderDropdown'
 import ProfileMenu from './ProfileMenu'
 import './Header.css'
 
-export default function Header({ onMenuClick, onNavigate, onLogout }) {
+export default function Header({ onMenuClick, onNavigate }) {
   const { state, dispatch } = useDashboard()
   const inputRef = useRef(null)
 
@@ -63,7 +63,7 @@ export default function Header({ onMenuClick, onNavigate, onLogout }) {
           onMarkRead={() => dispatch({ type: 'markRead', kind: 'notifications' })}
         />
 
-        <ProfileMenu onNavigate={onNavigate} onLogout={onLogout} />
+        <ProfileMenu onNavigate={onNavigate} />
       </div>
     </header>
   )
