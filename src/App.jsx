@@ -52,15 +52,15 @@ function App() {
           open={sidebarOpen}
           page={page}
           onNavigate={navigate}
-          onLogout={() => {
-            setSidebarOpen(false)
-            setConfirmLogout(true)
-          }}
         />
         {sidebarOpen && <div className="backdrop" onClick={() => setSidebarOpen(false)} />}
 
         <div className="app-main">
-          <Header onMenuClick={() => setSidebarOpen(true)} onProfileClick={() => navigate('Settings')} />
+          <Header
+            onMenuClick={() => setSidebarOpen(true)}
+            onNavigate={navigate}
+            onLogout={() => setConfirmLogout(true)}
+          />
           {page === 'Dashboard' ? <Dashboard onNavigate={navigate} /> : <Page name={page} />}
         </div>
       </div>
